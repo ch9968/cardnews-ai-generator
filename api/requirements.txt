@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+anthropic
+google-genai
+supabase
+python-dotenv
+PyJWT[crypto]
+httpx
+json-repair
+beautifulsoup4>=4.12
