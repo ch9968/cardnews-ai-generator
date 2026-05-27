@@ -6,9 +6,9 @@ from typing import Dict
 
 # Per 1M tokens
 PRICING: Dict[str, Dict[str, float]] = {
-    # Google Gemini models
+    # Google Gemini models — keys must match the model IDs in gemini_service.py
     "gemini-3.1-pro-preview": {"input": 2.0, "output": 12.0},
-    "gemini-3.1-flash-preview": {"input": 0.15, "output": 0.60},
+    "gemini-3-flash-preview": {"input": 0.15, "output": 0.60},
 }
 
 # Default fallback model for pricing if model is not found
