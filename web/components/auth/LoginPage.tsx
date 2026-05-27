@@ -1,30 +1,71 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { signInWithEmail } from "@/lib/actions/auth";
 import { T } from "@/lib/theme";
+import { useSearchParams } from "next/navigation";
 
 const font = `'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
+
+function getQueryErrorMessage(errorCode: string | null) {
+  switch (errorCode) {
+    case "supabase_config":
+      return "Supabase 설정이 잘못되었습니다. NEXT_PUBLIC_SUPABASE_URL과 키들을 실제 Supabase 프로젝트 값으로 교체해주세요.";
+    case "auth_failed":
+      return "로그인 세션 생성에 실패했습니다. Supabase Auth 설정을 확인해주세요.";
+    case "missing_code":
+      return "로그인 콜백 코드가 누락되었습니다. 다시 로그인해주세요.";
+    default:
+      return null;
+  }
+}
+
+function getThrownErrorMessage(error: unknown) {
+  if (
+    error &&
+    typeof error === "object" &&
+    "digest" in error &&
+    typeof error.digest === "string" &&
+    error.digest.includes("NEXT_REDIRECT")
+  ) {
+    return null;
+  }
+
+  if (error instanceof Error) {
+    return error.message;
+  }
+
+  return "로그인 중 알 수 없는 오류가 발생했습니다.";
+}
 
 export function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const searchParams = useSearchParams();
+  const queryError = useMemo(
+    () => getQueryErrorMessage(searchParams.get("error")),
+    [searchParams]
+  );
+  const error = submitError ?? queryError;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) return;
     setLoading(true);
-    setError(null);
+    setSubmitError(null);
 
     try {
       const result = await signInWithEmail(email, password);
       if (result && !result.success) {
-        setError(result.error);
+        setSubmitError(result.error);
       }
-    } catch {
-      // redirect throws on success — this is expected
+    } catch (error) {
+      const message = getThrownErrorMessage(error);
+      if (message) {
+        setSubmitError(message);
+      }
     } finally {
       setLoading(false);
     }

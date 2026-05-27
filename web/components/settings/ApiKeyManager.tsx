@@ -2,12 +2,12 @@
 
 import { useState, useTransition } from "react";
 import { T } from "@/lib/theme";
-import { PlusIcon, TrashIcon, EyeIcon, EyeOffIcon } from "@/components/icons";
+import { PlusIcon, TrashIcon } from "@/components/icons";
 import { saveApiKey, deleteApiKey } from "@/lib/actions/settings";
 import type { ApiKeyDisplay } from "@/types";
 
 const PROVIDERS = [
-  { value: "google" as const, name: "Google AI Studio", initial: "G", color: "#4285F4" },
+  { value: "google" as const, name: "Google Vertex AI", initial: "G", color: "#4285F4" },
   { value: "anthropic" as const, name: "Anthropic Claude", initial: "A", color: "#D4A274" },
 ];
 
@@ -177,7 +177,7 @@ export function ApiKeyManager({ apiKeys, providerCosts }: ApiKeyManagerProps) {
               type="password"
               value={keyValue}
               onChange={(e) => setKeyValue(e.target.value)}
-              placeholder={provider === "google" ? "AIza..." : "sk-ant-..."}
+              placeholder={provider === "google" ? "AQ... (Vertex AI Express)" : "sk-ant-..."}
               style={{
                 width: "100%",
                 padding: "10px 14px",
@@ -271,7 +271,7 @@ export function ApiKeyManager({ apiKeys, providerCosts }: ApiKeyManagerProps) {
           {keys.map((apiKey) => {
             const config =
               apiKey.provider === "google"
-                ? { name: "Google AI Studio", initial: "G", color: "#4285F4" }
+                ? { name: "Google Vertex AI", initial: "G", color: "#4285F4" }
                 : { name: "Anthropic Claude", initial: "A", color: "#D4A274" };
 
             return (
@@ -438,7 +438,7 @@ export function ApiKeyManager({ apiKeys, providerCosts }: ApiKeyManagerProps) {
               등록된 API 키가 없습니다
             </p>
             <p style={{ fontSize: 13, color: T.dimLight, margin: 0 }}>
-              AI 카드뉴스 생성을 위해 Google AI Studio 및 Anthropic API 키가 필요합니다
+              AI 카드뉴스 생성을 위해 Google Vertex AI 및 Anthropic API 키가 필요합니다
             </p>
           </div>
         )

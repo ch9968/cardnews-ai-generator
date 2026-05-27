@@ -2,7 +2,7 @@
   "name": "cardnews",
   "scripts": {
     "dev": "concurrently -n \"api,web\" -c \"yellow,cyan\" \"npm run dev:api\" \"npm run dev:web\"",
-    "dev:api": "cd api && uvicorn main:app --reload --port 8000",
+    "dev:api": "cd api && ../.venv/bin/python -m uvicorn main:app --reload --port 8000",
     "dev:web": "cd web && npm run dev"
   },
   "devDependencies": {

@@ -6,8 +6,6 @@ export function CoverSlide({
   slide,
   editing,
   onUpdate,
-  totalSlides,
-  slideIndex,
   designConfig,
 }: SlideProps) {
   const gradient = `linear-gradient(${slide.gradient_angle}deg, ${slide.gradient_from}, ${slide.gradient_to})`;

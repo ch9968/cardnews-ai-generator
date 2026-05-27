@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { CardNews, CardSlide } from "@/types";
 import { T } from "@/lib/theme";
 import {
@@ -674,14 +675,13 @@ export function CardDetailClient({
                     }}
                   >
                     {s.image_url && (
-                      <img
+                      <Image
                         src={s.image_url}
                         alt=""
-                        style={{
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "cover",
-                        }}
+                        width={36}
+                        height={36}
+                        unoptimized
+                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
                       />
                     )}
                   </div>
@@ -882,14 +882,13 @@ export function CardDetailClient({
                     }}
                   >
                     {activeSlide.image_url && (
-                      <img
+                      <Image
                         src={activeSlide.image_url}
                         alt=""
-                        style={{
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "cover",
-                        }}
+                        width={40}
+                        height={40}
+                        unoptimized
+                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
                       />
                     )}
                   </div>
@@ -1003,5 +1002,4 @@ export function CardDetailClient({
     </div>
   );
 }
-
 

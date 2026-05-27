@@ -58,5 +58,7 @@ web/prompts/
 api/__pycache__/
 api/**/__pycache__/
 api/.env
+api/.venv/
+.venv/
 *.pyc
 

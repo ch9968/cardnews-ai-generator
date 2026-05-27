@@ -164,9 +164,9 @@ npm run dev                # api + web 동시 실행
 `web/.env.local`:
 
 ```env
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
+NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<paste-your-anon-key>
+SUPABASE_SERVICE_ROLE_KEY=<paste-your-service-role-key>
 API_BASE_URL=http://localhost:8000        # 또는 Heroku URL
 API_SECRET_KEY=                           # api/.env 와 동일하게
 ```
@@ -175,8 +175,8 @@ API_SECRET_KEY=                           # api/.env 와 동일하게
 
 ```env
 API_SECRET_KEY=
-SUPABASE_URL=
-SUPABASE_SERVICE_ROLE_KEY=
+SUPABASE_URL=https://<project-ref>.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=<paste-your-service-role-key>
 GOOGLE_API_KEY=                           # Gemini
 ANTHROPIC_API_KEY=                        # 옵션, 보조 서비스용
 ALLOWED_ORIGINS=http://localhost:3000

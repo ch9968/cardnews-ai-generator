@@ -1,14 +1,11 @@
 "use client";
 
-import { T } from "@/lib/theme";
 import type { SlideProps } from "@/components/templates/types";
 
 export function CoverSlide({
   slide,
   editing,
   onUpdate,
-  totalSlides,
-  slideIndex,
   designConfig,
 }: SlideProps) {
   const gradient = `linear-gradient(${slide.gradient_angle}deg, ${slide.gradient_from}, ${slide.gradient_to})`;

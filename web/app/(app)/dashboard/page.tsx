@@ -46,26 +46,20 @@ export default async function DashboardPage() {
     .in("status", ["generating", "queued", "pending", "approved", "revision_requested", "failed"])
     .order("generated_at", { ascending: false });
 
-  const [settingsResult, coverSlidesResult, template] = await Promise.all([
-    supabase
-      .from("settings")
-      .select("auto_gen_enabled")
-      .eq("user_id", user.id)
-      .single(),
+  const [coverSlidesResult, template] = await Promise.all([
     cards && cards.length > 0
       ? supabase
           .from("card_slides")
           .select("*")
           .in(
             "card_news_id",
-            cards.map((c) => c.id)
+            cards.map((c: { id: string }) => c.id)
           )
           .eq("slide_index", 0)
       : Promise.resolve({ data: [] }),
     fetchTemplateConfig(),
   ]);
 
-  const settings = settingsResult.data;
   const coverSlides = (coverSlidesResult.data as CardSlide[]) ?? [];
 
   const templateSlug = template?.slug ?? "default";
