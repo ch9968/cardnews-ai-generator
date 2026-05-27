@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
   }
 
   const body = await request.json();
-  const { cardId, autoTopic } = body;
+  const { cardId } = body;
   if (!cardId) {
     return NextResponse.json(
       { error: "cardId is required" },
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
       "Content-Type": "application/json",
       "X-API-Key": apiSecretKey,
     },
-    body: JSON.stringify({ card_id: cardId, user_id: user.id, auto_topic: autoTopic || false }),
+    body: JSON.stringify({ card_id: cardId, user_id: user.id }),
   }).catch((err) => {
     console.error("[generate-card proxy] Fire-and-forget error:", err);
   });

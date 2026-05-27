@@ -99,7 +99,6 @@ export type Database = {
           generated_at: string
           generation_progress: number
           id: string
-          is_auto_gen: boolean
           publish_time: string | null
           published_at: string | null
           revision_note: string | null
@@ -118,7 +117,6 @@ export type Database = {
           generated_at?: string
           generation_progress?: number
           id?: string
-          is_auto_gen?: boolean
           publish_time?: string | null
           published_at?: string | null
           revision_note?: string | null
@@ -137,7 +135,6 @@ export type Database = {
           generated_at?: string
           generation_progress?: number
           id?: string
-          is_auto_gen?: boolean
           publish_time?: string | null
           published_at?: string | null
           revision_note?: string | null

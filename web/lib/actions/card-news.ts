@@ -69,13 +69,11 @@ export async function updatePublishTime(
 }
 
 /**
- * 카드 레코드만 즉시 생성 (status: generating)하고 ID를 반환합니다.
- * 실제 AI 생성은 /api/generate-card 라우트에서 백그라운드로 진행됩니다.
+ * 카드 레코드만 즉시 생성하고 ID를 반환합니다 (주제는 비워둠).
+ * 실제 주제 선정(최신 뉴스 크롤링 + AI 선정) + AI 생성은
+ * FastAPI /generate-card 에서 백그라운드로 처리합니다.
  */
-export async function startCardGeneration(
-  topic: string,
-  slideCount: number = 5,
-): Promise<ActionResult<string>> {
+export async function startGeneration(): Promise<ActionResult<string>> {
   const supabase = await createClient();
 
   const {
@@ -97,106 +95,10 @@ export async function startCardGeneration(
     .from("card_news")
     .insert({
       user_id: user.id,
-      title: topic.slice(0, 60),
-      topic,
-      status: "generating",
-      generation_progress: 0,
-      is_auto_gen: false,
-      slide_count: slideCount,
-    })
-    .select("id")
-    .single();
-
-  if (cardError || !card) {
-    return { success: false, error: cardError?.message ?? "카드 생성 실패" };
-  }
-
-  revalidatePath("/dashboard");
-  return { success: true, data: card.id };
-}
-
-/**
- * 자동 생성: 카드 2개를 즉시 생성하고 ID를 반환합니다.
- * 실제 주제 선정 + AI 생성은 FastAPI /generate-card 에서 auto_topic=true로 처리합니다.
- * 첫 번째 카드는 "generating", 두 번째는 "queued" 상태로 생성됩니다.
- */
-export async function startAutoGeneration(): Promise<ActionResult<string[]>> {
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { success: false, error: "인증이 필요합니다." };
-
-  const hasApiKey = await fetchApiKey(supabase, user.id, "google");
-  if (!hasApiKey) {
-    return {
-      success: false,
-      error:
-        "Google API 키가 등록되지 않았습니다. 설정에서 키를 추가해주세요.",
-    };
-  }
-
-  const TOPIC_COUNT = 2;
-  const cardIds: string[] = [];
-
-  for (let i = 0; i < TOPIC_COUNT; i++) {
-    const { data: card, error: cardError } = await supabase
-      .from("card_news")
-      .insert({
-        user_id: user.id,
-        title: "주제 선정 중...",
-        topic: "",
-        status: i === 0 ? "generating" : "queued",
-        generation_progress: 0,
-        is_auto_gen: true,
-        slide_count: 5,
-      })
-      .select("id")
-      .single();
-
-    if (cardError || !card) continue;
-    cardIds.push(card.id);
-  }
-
-  if (cardIds.length === 0) {
-    return { success: false, error: "카드 레코드 생성에 실패했습니다." };
-  }
-
-  revalidatePath("/dashboard");
-  return { success: true, data: cardIds };
-}
-
-/**
- * 주제 자동 선택: 카드 레코드만 즉시 생성하고 ID를 반환합니다.
- * 실제 주제 선정 + AI 생성은 FastAPI /generate-card 에서 auto_topic=true로 처리합니다.
- */
-export async function startAutoTopicGeneration(): Promise<ActionResult<string>> {
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { success: false, error: "인증이 필요합니다." };
-
-  const hasApiKey = await fetchApiKey(supabase, user.id, "google");
-  if (!hasApiKey) {
-    return {
-      success: false,
-      error:
-        "Google API 키가 등록되지 않았습니다. 설정에서 키를 추가해주세요.",
-    };
-  }
-
-  const { data: card, error: cardError } = await supabase
-    .from("card_news")
-    .insert({
-      user_id: user.id,
       title: "주제 선정 중...",
       topic: "",
       status: "generating",
       generation_progress: 0,
-      is_auto_gen: true,
       slide_count: 5,
     })
     .select("id")

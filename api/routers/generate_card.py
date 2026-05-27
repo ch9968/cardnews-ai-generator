@@ -45,7 +45,6 @@ router = APIRouter()
 class GenerateCardRequest(BaseModel):
     card_id: str
     user_id: Optional[str] = None  # used by API key auth; ignored when JWT auth
-    auto_topic: bool = False  # when True, auto-select topic via news crawling before generation
 
 
 # ─── Supabase Client Helper ──────────────────────────────────
@@ -144,8 +143,9 @@ async def generate_card(
         # ── Fetch API keys ──
         google_api_key = await fetch_api_key(supabase, user_id, "google")
 
-        # ── Auto-topic selection (when topic is empty and auto_topic=True) ──
-        if body.auto_topic and not topic:
+        # ── Topic selection (always runs when topic is empty) ──
+        # Crawls the user's news sources and lets the AI pick a topic.
+        if not topic:
             await set_progress(2)
             template_config_for_topics = await fetch_template_config(supabase, user_id)
             try:

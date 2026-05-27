@@ -16,10 +16,8 @@ interface CardNewsCardProps {
 const THUMB_W = 130;
 const THUMB_H = Math.round(THUMB_W * (1350 / 1080)); // 163
 
-function getGenLabel(card: CardNews): string {
-  if (card.is_auto_gen) return "자동 생성";
-  if (card.source_urls && card.source_urls.length > 0) return "주제 자동 선택";
-  return "주제 직접 입력";
+function getGenLabel(): string {
+  return "자동 생성";
 }
 
 function formatGeneratedAt(dateStr: string): string {
@@ -141,7 +139,7 @@ function GeneratingCard({ card, index }: CardNewsCardProps) {
           >
             제작 중
           </div>
-          <span style={{ fontSize: 12, color: T.dimLight }}>{getGenLabel(card)}</span>
+          <span style={{ fontSize: 12, color: T.dimLight }}>{getGenLabel()}</span>
         </div>
 
         {/* 제목 */}
@@ -280,7 +278,7 @@ function QueuedCard({ card, index }: CardNewsCardProps) {
           >
             대기 중
           </div>
-          <span style={{ fontSize: 12, color: T.dimLight }}>{getGenLabel(card)}</span>
+          <span style={{ fontSize: 12, color: T.dimLight }}>{getGenLabel()}</span>
         </div>
 
         {/* 제목 */}
@@ -423,7 +421,7 @@ export function CardNewsCard({ card, index, coverSlide, templateSlug, designConf
             {status.label}
           </div>
           <span style={{ fontSize: 12, color: T.dimLight }}>
-            {`${generatedTimeStr} ${getGenLabel(card)}`}
+            {`${generatedTimeStr} ${getGenLabel()}`}
           </span>
         </div>
 

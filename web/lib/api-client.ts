@@ -24,11 +24,6 @@ export async function callFastAPI(
     mappedBody.cardId = mappedBody.card_id;
     delete mappedBody.card_id;
   }
-  // auto_topic → autoTopic
-  if (mappedBody.auto_topic !== undefined) {
-    mappedBody.autoTopic = mappedBody.auto_topic;
-    delete mappedBody.auto_topic;
-  }
 
   return fetch(route, {
     method: "POST",

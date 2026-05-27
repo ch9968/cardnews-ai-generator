@@ -469,7 +469,7 @@ export function CardDetailClient({
               {card.title}
             </h1>
             <p style={{ fontSize: 13, color: T.dim, margin: "3px 0 0" }}>
-              {slides.length}장 · {card.is_auto_gen ? "자동 생성" : "직접 생성"}
+              {slides.length}장 · 자동 생성
             </p>
             {card.source_urls && card.source_urls.length > 0 && (
               <div style={{ display: "flex", gap: 6, marginTop: 10, flexWrap: "wrap" }}>

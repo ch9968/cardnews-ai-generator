@@ -109,8 +109,7 @@ export function HistoryCard({ card, colorIndex, onDeleted, coverSlide, templateS
               {card.title}
             </div>
             <div style={{ fontSize: 12, color: T.dim, marginTop: 3 }}>
-              {formatTime(card.generated_at)}{" "}
-              {card.is_auto_gen ? "자동생성" : (card.source_urls && card.source_urls.length > 0 ? "주제 자동 선택" : "주제 직접 입력")} · {card.slide_count}장
+              {formatTime(card.generated_at)} 자동생성 · {card.slide_count}장
             </div>
           </div>
           <StatusBadge status={card.status} />

@@ -16,7 +16,6 @@ export interface CardNews {
   generation_progress: number;
   publish_time: string | null;
   slide_count: number;
-  is_auto_gen: boolean;
   error_message: string | null;
   revision_note: string | null;
   generated_at: string;
