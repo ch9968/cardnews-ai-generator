@@ -29,7 +29,29 @@ class NewsSource:
     source_type: str = "rss"  # "rss" | "html_listing"
 
 
+# Default content domain for this single-client deployment (startup-focused).
+# IMPORTANT: this string is used both as the DOMAIN_NEWS_SOURCES key below and
+# as the content_domain fallback in supabase_helpers.fetch_template_config —
+# the two must stay identical or the Level-3 source fallback won't match.
+DEFAULT_CONTENT_DOMAIN = "스타트업"
+
 DOMAIN_NEWS_SOURCES: Dict[str, List[NewsSource]] = {
+    "스타트업": [
+        # ── 정부지원사업 공고 (gov_support) ──
+        NewsSource(
+            "정부지원사업(bizinfo)",
+            "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do",
+            "gov_support",
+            "ko",
+            "html_listing",
+        ),
+        # ── 해외 스타트업 (global_startup) ──
+        NewsSource("TechCrunch Startups", "https://techcrunch.com/category/startups/feed/", "global_startup", "en"),
+        NewsSource("EU-Startups", "https://www.eu-startups.com/feed/", "global_startup", "en"),
+        # ── 국내 스타트업 미디어 (korean) ──
+        NewsSource("Platum", "https://platum.kr/feed", "korean", "ko"),
+        NewsSource("VentureSquare", "https://www.venturesquare.net/feed", "korean", "ko"),
+    ],
     "AI/테크": [
         # ── 국제: 실시간 트렌드 & 툴 (카드뉴스 특화) ──
         NewsSource("The Rundown AI", "https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml", "ai-native", "en"),

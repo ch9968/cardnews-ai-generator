@@ -32,6 +32,23 @@ DEFAULT_DESIGN_CONFIG = {
 }
 
 
+# ─── Company Brand (single-client, startup-focused) ─────────
+# No brand-settings UI — this deployment serves one client.
+# To change the brand identity (target audience, keywords, tone),
+# edit these values here. Used as the config for every generation.
+
+COMPANY_BRAND = {
+    "slug": "default",
+    "brand_name": "",
+    "brand_description": "",
+    "brand_keywords": ["정부지원사업", "창업", "투자유치", "해외 스타트업"],
+    "target_audience": "예비창업자 및 3년 차 이하 초기 스타트업 대표",
+    "target_mindset": "시간이 없어 핵심만 빠르게 알고 싶고, 당장 신청·실행 가능한 실질적 정보를 원함",
+    "content_domain": DEFAULT_CONTENT_DOMAIN,
+    "design_config": DEFAULT_DESIGN_CONFIG,
+}
+
+
 # ─── fetchApiKey ────────────────────────────────────────────
 # Query api_keys table by user_id + provider, fallback to env vars.
 
@@ -155,16 +172,7 @@ async def fetch_template_config(
     template_id = (settings_rows[0].get("template_id") if settings_rows else None)
 
     if not template_id:
-        return {
-            "slug": "default",
-            "brand_name": "",
-            "brand_description": "",
-            "brand_keywords": [],
-            "target_audience": "일반 독자",
-            "target_mindset": "",
-            "content_domain": DEFAULT_CONTENT_DOMAIN,
-            "design_config": DEFAULT_DESIGN_CONFIG,
-        }
+        return {**COMPANY_BRAND}
 
     # 2. Fetch template row
     template_result = (
@@ -176,16 +184,7 @@ async def fetch_template_config(
     )
     template_rows = template_result.data or []
     if not template_rows:
-        return {
-            "slug": "default",
-            "brand_name": "",
-            "brand_description": "",
-            "brand_keywords": [],
-            "target_audience": "일반 독자",
-            "target_mindset": "",
-            "content_domain": DEFAULT_CONTENT_DOMAIN,
-            "design_config": DEFAULT_DESIGN_CONFIG,
-        }
+        return {**COMPANY_BRAND}
 
     row = template_rows[0]
     design_config = row.get("design_config") or DEFAULT_DESIGN_CONFIG
