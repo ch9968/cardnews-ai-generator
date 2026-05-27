@@ -9,6 +9,8 @@ from typing import Any, Dict, List, Optional
 
 from supabase import Client
 
+from services.news_service import DEFAULT_CONTENT_DOMAIN
+
 # ─── Default Design Config ─────────────────────────────────
 # Fallback when no template is configured for the user.
 
@@ -36,7 +38,7 @@ DEFAULT_DESIGN_CONFIG = {
 async def fetch_api_key(
     supabase: Client,
     user_id: str,
-    provider: str,  # "anthropic" | "google"
+    provider: str,  # "google"
 ) -> Optional[str]:
     """Fetch API key from DB for user. Falls back to env var if not in DB."""
     result = (
@@ -53,7 +55,7 @@ async def fetch_api_key(
         return rows[0]["encrypted_key"]
 
     # Fallback to server env var
-    env_var_map = {"anthropic": "ANTHROPIC_API_KEY", "google": "GOOGLE_API_KEY"}
+    env_var_map = {"google": "GOOGLE_API_KEY"}
     env_key = env_var_map.get(provider)
     if env_key:
         return os.environ.get(env_key)
@@ -160,7 +162,7 @@ async def fetch_template_config(
             "brand_keywords": [],
             "target_audience": "일반 독자",
             "target_mindset": "",
-            "content_domain": None,
+            "content_domain": DEFAULT_CONTENT_DOMAIN,
             "design_config": DEFAULT_DESIGN_CONFIG,
         }
 
@@ -181,7 +183,7 @@ async def fetch_template_config(
             "brand_keywords": [],
             "target_audience": "일반 독자",
             "target_mindset": "",
-            "content_domain": None,
+            "content_domain": DEFAULT_CONTENT_DOMAIN,
             "design_config": DEFAULT_DESIGN_CONFIG,
         }
 
@@ -196,7 +198,7 @@ async def fetch_template_config(
         "brand_keywords": row.get("brand_keywords") or [],
         "target_audience": row.get("target_audience") or "일반 독자",
         "target_mindset": row.get("target_mindset") or "",
-        "content_domain": row.get("content_domain"),
+        "content_domain": row.get("content_domain") or DEFAULT_CONTENT_DOMAIN,
         "design_config": design_config,
     }
 
@@ -253,7 +255,7 @@ async def record_api_usage(
     supabase.table("api_usage").insert(
         {
             "user_id": user_id,
-            "provider": "anthropic",
+            "provider": "google",
             "model": usage.get("model", ""),
             "input_tokens": usage.get("input_tokens", 0),
             "output_tokens": usage.get("output_tokens", 0),

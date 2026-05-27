@@ -32,7 +32,7 @@ async def delay(ms: int) -> None:
 
 def _extract_retry_after_ms(err: Any) -> Optional[int]:
     """
-    Extract Retry-After header from Anthropic SDK errors (in ms).
+    Extract Retry-After header from an SDK error response (in ms).
     Returns None if not available.
     """
     try:
@@ -51,18 +51,8 @@ def _extract_retry_after_ms(err: Any) -> Optional[int]:
 def is_retryable_error(err: Any) -> bool:
     """
     Determine if an error should be retried.
-    Covers Anthropic SDK errors, Google GenAI errors, and message-based patterns.
+    Covers Google GenAI errors and message-based patterns.
     """
-    # Anthropic SDK-specific types
-    try:
-        import anthropic
-        if isinstance(err, anthropic.RateLimitError):
-            return True
-        if isinstance(err, anthropic.APIStatusError) and getattr(err, "status_code", None) == 529:
-            return True
-    except ImportError:
-        pass
-
     if isinstance(err, Exception):
         msg = str(err).lower()
         retryable_patterns = [

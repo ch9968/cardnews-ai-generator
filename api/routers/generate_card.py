@@ -27,7 +27,7 @@ from services.prompts import (
     build_topic_selector_user_prompt,
     parse_selected_topics,
 )
-from utils.errors import classify_anthropic_error
+from utils.errors import classify_ai_error
 from utils.supabase_helpers import (
     fetch_api_key,
     fetch_template_config,
@@ -344,7 +344,7 @@ async def generate_card(
     except Exception as err:
         logger.error(f"[generate-card] 생성 중 오류: {err}", exc_info=True)
 
-        classified = classify_anthropic_error(err)
+        classified = classify_ai_error(err)
         supabase.table("card_news").update(
             {
                 "status": "failed",

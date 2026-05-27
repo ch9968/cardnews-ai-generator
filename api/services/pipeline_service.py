@@ -33,7 +33,7 @@ from utils.retry import delay
 
 logger = logging.getLogger(__name__)
 
-# ─── Constants (previously from anthropic_service) ───────────
+# ─── Constants ───────────────────────────────────────────────
 PIPELINE_STEP_DELAY_MS = 500
 
 

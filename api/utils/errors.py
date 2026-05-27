@@ -1,5 +1,6 @@
-# ─── Anthropic Error Classification ─────────────────────────
-# Maps Anthropic SDK errors and message-based errors to user-friendly messages.
+# ─── AI Error Classification ────────────────────────────────
+# Maps AI provider errors (Gemini) and message-based errors to
+# user-friendly messages.
 # Ported from: web/lib/ai/errors.ts
 
 from dataclasses import dataclass
@@ -12,30 +13,14 @@ class ClassifiedError:
     raw_error: str
 
 
-def classify_anthropic_error(err: Any) -> ClassifiedError:
+def classify_ai_error(err: Any) -> ClassifiedError:
     """
-    Classify an error from Anthropic API calls into a user-friendly message
+    Classify an error from AI API calls into a user-friendly message
     and a raw error string for logging/storage.
     """
     raw_error = f"{type(err).__name__}: {err}" if isinstance(err, Exception) else str(err)
 
-    # Try to import anthropic for SDK-specific error types
-    try:
-        import anthropic
-
-        if isinstance(err, anthropic.AuthenticationError):
-            return ClassifiedError(user_message="API 키가 유효하지 않습니다", raw_error=raw_error)
-        if isinstance(err, anthropic.RateLimitError):
-            return ClassifiedError(user_message="API 요청 한도를 초과했습니다. 잠시 후 다시 시도해주세요.", raw_error=raw_error)
-        if isinstance(err, anthropic.InternalServerError):
-            return ClassifiedError(
-                user_message="AI 서비스가 일시적으로 과부하 상태입니다",
-                raw_error=raw_error,
-            )
-    except ImportError:
-        pass
-
-    # Message-based fallback classification (Anthropic + Gemini + generic)
+    # Message-based classification (Gemini + generic)
     if isinstance(err, Exception):
         msg = str(err).lower()
         if "401" in msg or "authentication" in msg:
